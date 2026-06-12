@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shi — Seamless Harmonic Integration | Workflow Service Guide</title>
+  <meta name="description" content="Shi (Seamless Harmonic Integration) is a durable workflow engine for long-running business processes. Workflows, tasks, workers, and client APIs for .NET teams." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <style>
+    :root {
+      --bg: #fafaf9; --fg: #1c1b1a; --muted: #6b6964; --border: #e6e4e0;
+      --accent: #0e7fc0; --accent-dark: #0d2b45; --surface: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Georgia, 'Iowan Old Style', serif; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 28px 96px; }
+    nav.top { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-bottom: 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    nav.top a { color: inherit; text-decoration: none; }
+    nav.top a:hover { color: var(--accent); }
+    nav.top .brand { font-weight: 600; color: var(--accent-dark); letter-spacing: -0.01em; }
+    .eyebrow { font-family: -apple-system, system-ui, sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
+    .hero-title { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 12px; color: var(--accent-dark); }
+    .hero-sub { font-size: 22px; line-height: 1.45; color: var(--muted); margin: 0 0 8px; font-weight: 400; }
+    .byline { font-family: -apple-system, system-ui, sans-serif; font-size: 14px; color: var(--muted); margin: 0 0 36px; }
+    .lede { font-size: 21px; line-height: 1.5; margin: 0 0 40px; font-style: italic; border-left: 3px solid var(--accent); padding-left: 20px; }
+    figure.stats { font-family: -apple-system, system-ui, sans-serif; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 36px 0 48px; padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    figure.stats .stat .value { font-family: Georgia, serif; font-size: 28px; letter-spacing: -0.01em; line-height: 1; color: var(--accent-dark); }
+    figure.stats .stat .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 6px; }
+    .toc { font-family: -apple-system, system-ui, sans-serif; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-bottom: 48px; font-size: 14px; }
+    .toc strong { display: block; margin-bottom: 10px; color: var(--accent-dark); }
+    .toc ol { margin: 0; padding-left: 1.2em; }
+    .toc li { margin: 4px 0; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    article h1 { display: none; }
+    article h2 { font-size: 26px; letter-spacing: -0.01em; margin: 52px 0 14px; line-height: 1.2; color: var(--accent-dark); padding-top: 8px; border-top: 1px solid var(--border); }
+    article h2:first-of-type { border-top: none; margin-top: 0; }
+    article h3 { font-size: 20px; margin: 32px 0 10px; color: var(--fg); }
+    article p { margin: 16px 0; }
+    article ul, article ol { margin: 12px 0 16px; padding-left: 1.4em; }
+    article li { margin: 6px 0; }
+    article blockquote { margin: 28px 0; padding: 0 24px; font-size: 18px; line-height: 1.45; border-left: 3px solid var(--accent); font-style: italic; color: var(--muted); }
+    article hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+    code { font-family: ui-monospace, 'SF Mono', monospace; background: var(--surface); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; font-size: 0.86em; }
+    pre { background: #1e1e1e; color: #d4d4d4; border-radius: 8px; padding: 16px 18px; overflow-x: auto; font: 13px/1.55 ui-monospace, monospace; margin: 20px 0; }
+    pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+    .table-wrap { overflow-x: auto; margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; font-family: -apple-system, system-ui, sans-serif; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); font-weight: 600; color: var(--accent-dark); }
+    .endnote { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .endnote a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 600px) { figure.stats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <span class="brand">Shi · Seamless Harmonic Integration</span>
+      <span><a href="https://github.com/pramaniks/shi">GitHub</a></span>
+    </nav>
+
+    <header>
+      <div class="eyebrow">Pointlabs · Durable Workflow Engine</div>
+      <h1 class="hero-title">Shi — Workflow Service Guide</h1>
+      <p class="hero-sub">Seamless Harmonic Integration</p>
+      <p class="byline">Pointlabs Engineering · Workflow SDK for application teams</p>
+      <p class="lede">Shi is a workflow service for long-running business processes. Define workflows and tasks, register workers, and use the client API to start, monitor, and control runs — with durability that survives restarts and scales across microservices.</p>
+    </header>
+
+    <figure class="stats">
+      <div class="stat"><div class="value">Workflow</div><div class="label">Thin orchestration</div></div>
+      <div class="stat"><div class="value">Task</div><div class="label">Business logic</div></div>
+      <div class="stat"><div class="value">Queue</div><div class="label">Microservice routing</div></div>
+    </figure>
+
+    <nav class="toc">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#what-shi-gives-you">What Shi gives you</a></li>
+        <li><a href="#workflow-vs-task--where-logic-lives">Workflow vs task</a></li>
+        <li><a href="#setup-host-application">Setup</a></li>
+        <li><a href="#how-workers-queues-and-the-engine-connect">Workers, queues &amp; engine</a></li>
+        <li><a href="#use-case-1--start-a-workflow-and-wait-for-the-result">Use cases (1–15)</a></li>
+        <li><a href="#client-api-reference">Client API reference</a></li>
+        <li><a href="#operational-checklist">Operational checklist</a></li>
+      </ol>
+    </nav>
+
+    <article>
+
+<h1 id="shi-workflow-service-guide">Shi — Workflow Service Guide</h1>
+
+
+<p>Shi is a workflow service for long-running business processes. You define <strong>workflows</strong> (orchestration logic) and <strong>tasks</strong> (individual units of work), register <strong>workers</strong> that execute them, and use the <strong>client API</strong> to start, monitor, and control runs.</p>
+
+
+<p>This guide is written for application teams consuming Shi. It does not describe internal engine details.</p>
+
+
+<hr>
+
+
+<h2 id="what-shi-gives-you">What Shi gives you</h2>
+
+
+<div class="table-wrap"><table><tr><th>Concept</th><th>What it means for you</th></tr><tr><td><strong>Workflow</strong></td><td>Durable process that can run for seconds or years, survive restarts, and coordinate tasks</td></tr><tr><td><strong>Task</strong></td><td>A single unit of work (API call, database update, file processing, etc.) executed by a worker</td></tr><tr><td><strong>Worker</strong></td><td>A running service that picks up work from a <strong>queue</strong> and executes workflows/tasks</td></tr><tr><td><strong>Queue</strong></td><td>A logical name that routes work (for example <code>&quot;orders&quot;</code>) — workers listen on it; clients target it when starting workflows. Not created separately. See <a href="#how-workers-queues-and-the-engine-connect">How workers, queues, and the engine connect</a>.</td></tr><tr><td><strong>Client</strong></td><td>API your app uses to start workflows, send signals, read status, cancel, etc.</td></tr></table></div>
+
+
+<hr>
+
+
+<h2 id="workflow-vs-task-where-logic-lives">Workflow vs task — where logic lives</h2>
+
+
+<p>This is the most important mental model.</p>
+
+
+<div class="table-wrap"><table><tr><th></th><th><strong>Workflow</strong></th><th><strong>Task</strong></th></tr><tr><td><strong>Role</strong></td><td>Process coordinator</td><td>Business worker</td></tr><tr><td><strong>Contains</strong></td><td><em>When</em> things happen, <em>in what order</em>, waits, signals, retries</td><td><em>What</em> actually happens — API calls, DB, files, calculations</td></tr><tr><td><strong>Runs on</strong></td><td>Orchestrator (e.g. queue <code>&quot;orders&quot;</code>)</td><td>Task worker (e.g. queue <code>&quot;inventory&quot;</code>)</td></tr><tr><td><strong>Example</strong></td><td>“After approval, call inventory, then shipping, then billing”</td><td>“Reserve stock in warehouse system”</td></tr></table></div>
+
+
+<p><strong>Your main business logic should live in tasks.</strong> The workflow should stay thin — it coordinates tasks and handles process rules (timers, human approval, etc.), not heavy business code.</p>
+
+
+<pre><code class="language-csharp">// Workflow — thin coordinator (process logic only)
+[WorkflowDefinition(&quot;order-processing&quot;)]
+public sealed class OrderWorkflow : WorkflowBase
+{
+    [WorkflowEntryPoint]
+    public async Task&lt;string&gt; RunAsync(OrderInput input)
+    {
+        await WaitUntilAsync(() =&gt; _approved);   // process: wait for human
+
+        var prepared = await ExecuteTaskAsync&lt;InventoryTask, string&gt;(
+            t =&gt; t.PrepareAsync(input.OrderId),
+            new TaskOptions { Queue = &quot;inventory&quot; });
+
+        var shipped = await ExecuteTaskAsync&lt;ShippingTask, string&gt;(
+            t =&gt; t.ShipAsync(input.OrderId),
+            new TaskOptions { Queue = &quot;shipping&quot; });
+
+        return await ExecuteTaskAsync&lt;BillingTask, string&gt;(
+            t =&gt; t.ChargeAsync(input.OrderId),
+            new TaskOptions { Queue = &quot;billing&quot; });
+    }
+}
+
+// Task — real business logic lives here
+public sealed class InventoryTask
+{
+    [WorkflowTask(&quot;prepare-order&quot;)]
+    public async Task&lt;string&gt; PrepareAsync(string orderId)
+    {
+        // Call warehouse API, update database, etc.
+    }
+}</code></pre>
+
+
+<p>A workflow can call <strong>one or many tasks</strong>, on the <strong>same queue or different queues</strong>.</p>
+
+
+<h3 id="where-3-tasks-in-this-order-is-defined">Where “3 tasks in this order” is defined</h3>
+
+
+<p>This is the piece that ties the orchestrator to the plan.</p>
+
+
+<p><strong>The task list and execution order are defined in <code>OrderWorkflow</code> code</strong> — not in <code>AddWorkflowWorker</code>, not in the API, not in the task workers.</p>
+
+
+<pre><code class="language-csharp">// OrderWorkflow.cs — THIS is the plan
+public async Task&lt;string&gt; RunAsync(OrderInput input)
+{
+    await WaitUntilAsync(() =&gt; _approved);          // 1. wait for approval
+
+    var prepared = await ExecuteTaskAsync&lt;InventoryTask, ...&gt;(...);  // 2. inventory task
+    var shipped  = await ExecuteTaskAsync&lt;ShippingTask, ...&gt;(...);   // 3. shipping task (after inventory finishes)
+    return await ExecuteTaskAsync&lt;BillingTask, ...&gt;(...);            // 4. billing task (after shipping finishes)
+}</code></pre>
+
+
+<p>Because these are normal <code>await</code> calls <strong>in sequence</strong>, Shi guarantees: inventory completes → then shipping → then billing. That ordering is your C# code in <code>OrderWorkflow</code>.</p>
+
+
+<div class="table-wrap"><table><tr><th>Question</th><th>Answer</th></tr><tr><td><strong>Where are the 3 tasks listed?</strong></td><td>In <code>OrderWorkflow.RunAsync</code> — three <code>ExecuteTaskAsync</code> calls</td></tr><tr><td><strong>Where is the order defined?</strong></td><td>Top-to-bottom in that method (<code>await</code> one after another)</td></tr><tr><td><strong>What does <code>AddWorkflow&lt;OrderWorkflow&gt;()</code> do?</strong></td><td>Tells the orchestrator: <em>“I can run this plan”</em> — it does <strong>not</strong> define the plan</td></tr><tr><td><strong>What does the orchestrator do?</strong></td><td><strong>Runs</strong> <code>OrderWorkflow</code> line by line when work arrives on <code>&quot;orders&quot;</code></td></tr><tr><td><strong>What do task workers do?</strong></td><td><strong>Execute one task</strong> when the running workflow dispatches to their queue</td></tr></table></div>
+
+
+<pre><code>DEFINED HERE                    RUN HERE                      EXECUTE HERE
+────────────                    ────────                      ─────────────
+OrderWorkflow.cs                Orchestrator                  Task workers
+(three ExecuteTaskAsync         (queue &quot;orders&quot;)              (inventory, shipping, billing)
+ in order)                      runs the plan                 run each task when called</code></pre>
+
+
+<p><strong>Orchestrator registration</strong> (capability only):</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowWorker(&quot;orders&quot;, w =&gt; w.AddWorkflow&lt;OrderWorkflow&gt;());
+// Means: &quot;when work for OrderWorkflow arrives on orders, I can run it&quot;
+// Does NOT say how many tasks or what order — that&#x27;s inside OrderWorkflow.cs</code></pre>
+
+
+<p><strong>Task worker registration</strong> (capability only):</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowWorker(&quot;inventory&quot;, w =&gt; w.AddTask&lt;InventoryTask&gt;());
+// Means: &quot;when a task for InventoryTask arrives on inventory, I can run it&quot;
+// Does NOT know about the other two tasks or the overall order</code></pre>
+
+
+<p>Only <code>OrderWorkflow</code> sees the full picture: <em>approval → inventory → shipping → billing</em>. The orchestrator is the <strong>runtime</strong> that executes that script; task workers are <strong>actors</strong> that perform one scene when called.</p>
+
+
+<hr>
+
+
+<h2 id="how-work-reaches-the-inventory-queue-and-other-task-queues">How work reaches the inventory queue (and other task queues)</h2>
+
+
+<p>The API <strong>never</strong> sends work directly to <code>&quot;inventory&quot;</code>. Only the <strong>workflow</strong> does that — while it is running on the <strong>orchestrator</strong> (<code>&quot;orders&quot;</code> queue).</p>
+
+
+<h3 id="step-by-step">Step by step</h3>
+
+
+<pre><code>1. API starts workflow
+   StartAsync(..., Queue = &quot;orders&quot;)
+        │
+        ▼
+2. Shi engine puts WORKFLOW work on queue &quot;orders&quot;
+        │
+        ▼
+3. Orchestrator (listening on &quot;orders&quot;) picks it up
+   (the microservice that called AddWorkflow&lt;OrderWorkflow&gt;())
+   Runs OrderWorkflow.RunAsync(input)
+        │
+        ▼
+4. Workflow code hits this line:
+   ExecuteTaskAsync&lt;InventoryTask&gt;(..., new TaskOptions { Queue = &quot;inventory&quot; })
+        │
+        ▼
+5. Shi engine puts TASK work on queue &quot;inventory&quot;   ← hand-off to another queue
+        │
+        ▼
+6. Task worker on &quot;inventory&quot; picks it up
+   (the microservice that called AddTask&lt;InventoryTask&gt;())
+   Runs InventoryTask.PrepareAsync(orderId)
+        │
+        ▼
+7. Result returns to the workflow still on &quot;orders&quot;
+   Workflow continues (e.g. calls shipping next)</code></pre>
+
+
+<h3 id="the-one-line-that-routes-to-inventory">The one line that routes to inventory</h3>
+
+
+<p>Work lands on <code>&quot;inventory&quot;</code> because <strong>you say so in the workflow</strong>:</p>
+
+
+<pre><code class="language-csharp">var prepared = await ExecuteTaskAsync&lt;InventoryTask, string&gt;(
+    t =&gt; t.PrepareAsync(input.OrderId),
+    new TaskOptions { Queue = &quot;inventory&quot; });   // ← routes THIS task to &quot;inventory&quot;</code></pre>
+
+
+<div class="table-wrap"><table><tr><th>Who</th><th>Queue they use</th><th>How</th></tr><tr><td><strong>API</strong></td><td><code>&quot;orders&quot;</code> only</td><td><code>WorkflowStartOptions.Queue = &quot;orders&quot;</code></td></tr><tr><td><strong>Workflow</strong></td><td><code>&quot;inventory&quot;</code>, <code>&quot;shipping&quot;</code>, …</td><td><code>TaskOptions.Queue = &quot;inventory&quot;</code> on each <code>ExecuteTaskAsync</code></td></tr><tr><td><strong>Inventory worker</strong></td><td>listens on <code>&quot;inventory&quot;</code></td><td><code>AddWorkflowWorker(&quot;inventory&quot;, ...)</code></td></tr></table></div>
+
+
+<p>The API chooses the <strong>workflow queue</strong>. The <strong>workflow</strong> chooses each <strong>task queue</strong>. Task workers just listen — they do not receive work until the workflow dispatches it.</p>
+
+
+<h3 id="visual-flow">Visual flow</h3>
+
+
+<pre><code class="language-mermaid">sequenceDiagram
+    participant API as Orders.Api
+    participant Engine as Shi engine
+    participant Orch as Orchestrator&lt;br/&gt;queue &quot;orders&quot;
+    participant Inv as Task worker&lt;br/&gt;queue &quot;inventory&quot;
+
+    API-&gt;&gt;Engine: StartAsync(OrderWorkflow, Queue=&quot;orders&quot;)
+    Engine-&gt;&gt;Orch: Workflow task on &quot;orders&quot;
+    Orch-&gt;&gt;Orch: OrderWorkflow.RunAsync runs
+
+    Orch-&gt;&gt;Engine: ExecuteTaskAsync(InventoryTask,&lt;br/&gt;Queue=&quot;inventory&quot;)
+    Engine-&gt;&gt;Inv: Task on &quot;inventory&quot;
+    Inv-&gt;&gt;Inv: InventoryTask.PrepareAsync
+    Inv-&gt;&gt;Engine: Task result
+    Engine-&gt;&gt;Orch: Result back to workflow
+    Orch-&gt;&gt;Orch: Continue (e.g. shipping task...)</code></pre>
+
+
+<h3 id="what-if-no-inventory-worker-is-running">What if no inventory worker is running?</h3>
+
+
+<p>The workflow <strong>pauses</strong> at <code>ExecuteTaskAsync</code> until a worker listening on <code>&quot;inventory&quot;</code> with <code>AddTask&lt;InventoryTask&gt;()</code> comes online. The workflow does not fail immediately — it waits (with timeouts if you configure them).</p>
+
+
+<h3 id="same-queue-vs-different-queue">Same queue vs different queue</h3>
+
+
+<p>If you <strong>omit</strong> <code>TaskOptions.Queue</code>, the task is sent to the <strong>same queue as the workflow</strong> (<code>&quot;orders&quot;</code>). In that case the <strong>orchestrator</strong> must also register those tasks:</p>
+
+
+<pre><code class="language-csharp">// Local dev only — single host, all work on &quot;orders&quot;
+services.AddWorkflowWorker(&quot;orders&quot;, w =&gt;
+{
+    w.AddWorkflow&lt;OrderWorkflow&gt;();
+    w.AddTask&lt;InventoryTask&gt;();   // required when Queue is omitted in workflow
+});
+
+// In OrderWorkflow — no TaskOptions.Queue → runs on &quot;orders&quot;
+await ExecuteTaskAsync&lt;InventoryTask, string&gt;(t =&gt; t.PrepareAsync(orderId));</code></pre>
+
+
+<p><strong>Production microservices</strong> route each task to its own queue:</p>
+
+
+<pre><code class="language-csharp">await ExecuteTaskAsync&lt;InventoryTask, string&gt;(
+    t =&gt; t.PrepareAsync(orderId),
+    new TaskOptions { Queue = &quot;inventory&quot; });</code></pre>
+
+
+<p>Use a separate task queue when a <strong>different team’s worker</strong> should execute the task.</p>
+
+
+<hr>
+
+
+<h2 id="setup-host-application">Setup (host application)</h2>
+
+
+<p>Reference these packages in your <strong>host</strong> project (the app that connects to Shi and runs workers):</p>
+
+
+<ul>
+<li><code>Shi.Workflow.Abstractions</code> — shared contracts and workflow base class (safe everywhere)</li>
+<li><code>Shi.Workflow</code> — DI extensions, client access, and worker registration</li>
+</ul>
+
+<p>You do <strong>not</strong> reference or configure any workflow engine directly. Connection settings are the only host requirement.</p>
+
+
+<h3 id="connect-and-register-workers">Connect and register workers</h3>
+
+
+<p>All connection fields are optional except where your deployment requires them. For local/self-hosted dev you often only need the defaults (<code>localhost:7233</code>, environment <code>default</code>, no API key, no TLS).</p>
+
+
+<p>#### Local or self-hosted (no API key, no TLS)</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowEngine(options =&gt;
+{
+    options.Connection = new WorkflowEngineConnectionOptions
+    {
+        Host = &quot;localhost:7233&quot;,
+        Environment = &quot;default&quot;,
+    };
+});
+
+// Or rely on the same defaults without setting Connection explicitly:
+services.AddWorkflowEngine(_ =&gt; { });</code></pre>
+
+
+<p>#### Self-hosted with mTLS (client certificate + private key)</p>
+
+
+<p>Use when your Shi service requires mutual TLS. Provide PEM bytes or file paths — both are optional conveniences; set only what you use.</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowEngine(options =&gt;
+{
+    options.Connection = new WorkflowEngineConnectionOptions
+    {
+        Host = &quot;shi.internal.example.com:7233&quot;,
+        Environment = &quot;production&quot;,
+        Tls = TlsOptions.FromPemFiles(
+            clientCertificatePath: &quot;/certs/shi-client.pem&quot;,
+            clientPrivateKeyPath: &quot;/certs/shi-client.key&quot;,
+            serverRootCaPath: &quot;/certs/shi-ca.pem&quot;,   // optional
+            serverName: &quot;shi.internal.example.com&quot;),   // optional SNI override
+    };
+});</code></pre>
+
+
+<p>Equivalent using inline PEM bytes:</p>
+
+
+<pre><code class="language-csharp">Tls = new TlsOptions
+{
+    ClientCertificate = await File.ReadAllBytesAsync(&quot;client.pem&quot;),
+    ClientPrivateKey = await File.ReadAllBytesAsync(&quot;client.key&quot;),
+    ServerRootCACert = await File.ReadAllBytesAsync(&quot;ca.pem&quot;), // optional
+    ServerName = &quot;shi.internal.example.com&quot;,                   // optional
+}</code></pre>
+
+
+<p>#### Managed Shi hosting (API key)</p>
+
+
+<p>API keys are optional and only for managed hosting. TLS is enabled automatically when an API key is supplied.</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowEngine(options =&gt;
+{
+    options.Connection = new WorkflowEngineConnectionOptions
+    {
+        Host = &quot;your-environment.your-account.shi.cloud:7233&quot;,
+        Environment = &quot;your-environment.your-account&quot;,
+        ApiKey = Environment.GetEnvironmentVariable(&quot;SHI_API_KEY&quot;),
+    };
+});</code></pre>
+
+
+<p>#### Connection options reference</p>
+
+
+<div class="table-wrap"><table><tr><th>Option</th><th>Required</th><th>Default</th><th>When to use</th></tr><tr><td><code>Host</code></td><td>No</td><td><code>localhost:7233</code></td><td>Always — your Shi service address</td></tr><tr><td><code>Environment</code></td><td>No</td><td><code>default</code></td><td>Namespace/environment name</td></tr><tr><td><code>ApiKey</code></td><td>No</td><td><code>null</code></td><td>Managed Shi hosting only</td></tr><tr><td><code>Tls</code></td><td>No</td><td><code>null</code> (plain connection)</td><td>mTLS, custom CA, or explicit TLS control</td></tr><tr><td><code>Tls.ClientCertificate</code> / <code>ClientCertificatePath</code></td><td>No</td><td><code>null</code></td><td>mTLS client auth</td></tr><tr><td><code>Tls.ClientPrivateKey</code> / <code>ClientPrivateKeyPath</code></td><td>No</td><td><code>null</code></td><td>mTLS client auth</td></tr><tr><td><code>Tls.ServerRootCACert</code> / <code>ServerRootCACertPath</code></td><td>No</td><td><code>null</code></td><td>Private or custom CA trust</td></tr><tr><td><code>Tls.ServerName</code></td><td>No</td><td><code>null</code></td><td>TLS domain override when host ≠ cert name</td></tr><tr><td><code>Tls.Disabled</code></td><td>No</td><td><code>false</code></td><td>Force plain connection (rare)</td></tr></table></div>
+
+
+<p>Environment variables recognized by the sample host (all optional):</p>
+
+
+<div class="table-wrap"><table><tr><th>Variable</th><th>Purpose</th></tr><tr><td><code>WORKFLOW_HOST</code></td><td>Service host (default <code>localhost:7233</code>)</td></tr><tr><td><code>WORKFLOW_ENVIRONMENT</code></td><td>Environment name (default <code>default</code>)</td></tr><tr><td><code>WORKFLOW_API_KEY</code></td><td>API key for managed hosting</td></tr><tr><td><code>WORKFLOW_TLS_CLIENT_CERT</code></td><td>Path to client certificate PEM</td></tr><tr><td><code>WORKFLOW_TLS_CLIENT_KEY</code></td><td>Path to client private key PEM</td></tr><tr><td><code>WORKFLOW_TLS_SERVER_CA</code></td><td>Path to server root CA PEM</td></tr><tr><td><code>WORKFLOW_TLS_SERVER_NAME</code></td><td>TLS server name override</td></tr><tr><td><code>WORKFLOW_TLS=false</code></td><td>Disable TLS explicitly</td></tr></table></div>
+
+
+<h3 id="step-1-define-your-workflow-and-tasks-your-code">Step 1 — Define your workflow and tasks (your code)</h3>
+
+
+<p><code>OrderWorkflow</code> and <code>InventoryTask</code> are <strong>classes you write</strong>. <strong>Tasks</strong> hold business logic; the <strong>workflow</strong> coordinates them (order, waits, signals).</p>
+
+
+<p><strong>Workflow</strong> — thin process coordinator:</p>
+
+
+<pre><code class="language-csharp">using Shi.Workflow.Abstractions;
+
+public sealed record OrderInput(string OrderId, string CustomerEmail);
+
+[WorkflowDefinition(&quot;order-processing&quot;)]
+public sealed class OrderWorkflow : WorkflowBase
+{
+    [WorkflowEntryPoint]
+    public async Task&lt;string&gt; RunAsync(OrderInput input)
+    {
+        return await ExecuteTaskAsync&lt;InventoryTask, string&gt;(
+            t =&gt; t.PrepareAsync(input.OrderId),
+            new TaskOptions { Queue = &quot;inventory&quot;, Timeout = TimeSpan.FromMinutes(5) });
+    }
+}</code></pre>
+
+
+<p><strong>Task</strong> — business logic (<code>[WorkflowTask]</code> in the SDK):</p>
+
+
+<pre><code class="language-csharp">public sealed class InventoryTask
+{
+    [WorkflowTask(&quot;prepare-order&quot;)]
+    public Task&lt;string&gt; PrepareAsync(string orderId)
+    {
+        // Real logic — services, database, etc.
+        return Task.FromResult($&quot;Prepared-{orderId}&quot;);
+    }
+}</code></pre>
+
+
+<p>Split tasks per team: <code>InventoryTask</code>, <code>ShippingTask</code>, <code>BillingTask</code> — often in <strong>separate projects</strong>.</p>
+
+
+<h3 id="step-2-register-workers-separate-microservices">Step 2 — Register workers (separate microservices)</h3>
+
+
+<p><strong>Yes — the orchestrator only registers the workflow.</strong> It does <strong>not</strong> register task workers. Each microservice has its <strong>own</strong> <code>Program.cs</code> and registers <strong>only itself</strong>.</p>
+
+
+<div class="table-wrap"><table><tr><th>Microservice</th><th>What it registers</th><th>What it does <strong>not</strong> register</th></tr><tr><td><strong>Orchestrator</strong></td><td><code>AddWorkflow&lt;OrderWorkflow&gt;()</code> on <code>&quot;orders&quot;</code></td><td>No tasks — no <code>AddTask</code></td></tr><tr><td><strong>Inventory worker</strong></td><td><code>AddTask&lt;InventoryTask&gt;()</code> on <code>&quot;inventory&quot;</code></td><td>No workflow — no <code>AddWorkflow</code></td></tr><tr><td><strong>Shipping worker</strong></td><td><code>AddTask&lt;ShippingTask&gt;()</code> on <code>&quot;shipping&quot;</code></td><td>No workflow</td></tr><tr><td><strong>Billing worker</strong></td><td><code>AddTask&lt;BillingTask&gt;()</code> on <code>&quot;billing&quot;</code></td><td>No workflow</td></tr></table></div>
+
+
+<p>These are <strong>four separate deployable apps</strong>, not one combined registration block.</p>
+
+
+<p><strong>Orchestrator microservice only</strong> (<code>MyApp.Orders.Orchestrator.Worker/Program.cs</code>):</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowEngine(options =&gt; { options.Connection = ...; });
+
+services.AddWorkflowWorker(&quot;orders&quot;, w =&gt;
+    w.AddWorkflow&lt;OrderWorkflow&gt;());   // workflow ONLY — no AddTask here</code></pre>
+
+
+<p><strong>Inventory task worker only</strong> (<code>MyApp.Inventory.Worker/Program.cs</code>):</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowEngine(options =&gt; { options.Connection = ...; });
+
+services.AddWorkflowWorker(&quot;inventory&quot;, w =&gt;
+    w.AddTask&lt;InventoryTask&gt;());     // tasks ONLY — no AddWorkflow here</code></pre>
+
+
+<p><strong>Shipping task worker only</strong> (<code>MyApp.Shipping.Worker/Program.cs</code>):</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowWorker(&quot;shipping&quot;, w =&gt; w.AddTask&lt;ShippingTask&gt;());</code></pre>
+
+
+<p><strong>Billing task worker only</strong> (<code>MyApp.Billing.Worker/Program.cs</code>):</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowWorker(&quot;billing&quot;, w =&gt; w.AddTask&lt;BillingTask&gt;());</code></pre>
+
+
+<div class="table-wrap"><table><tr><th>Worker service</th><th>Queue</th><th>Registers</th><th>Needs <code>OrderWorkflow</code>?</th></tr><tr><td>Orchestrator</td><td><code>&quot;orders&quot;</code></td><td><code>AddWorkflow&lt;OrderWorkflow&gt;()</code> only</td><td>Yes (in its project)</td></tr><tr><td>Inventory worker</td><td><code>&quot;inventory&quot;</code></td><td><code>AddTask&lt;InventoryTask&gt;()</code> only</td><td><strong>No</strong></td></tr><tr><td>Shipping worker</td><td><code>&quot;shipping&quot;</code></td><td><code>AddTask&lt;ShippingTask&gt;()</code> only</td><td><strong>No</strong></td></tr><tr><td>Billing worker</td><td><code>&quot;billing&quot;</code></td><td><code>AddTask&lt;BillingTask&gt;()</code> only</td><td><strong>No</strong></td></tr></table></div>
+
+
+<p>The API starts a workflow on <code>&quot;orders&quot;</code> with input. The <strong>orchestrator</strong> runs <code>OrderWorkflow</code>. When that code calls <code>ExecuteTaskAsync</code> with <code>Queue = &quot;inventory&quot;</code>, the <strong>inventory microservice</strong> (a completely separate app) executes it.</p>
+
+
+<blockquote><strong>SDK note:</strong> <code>AddTask</code> registers task handler classes (<code>[WorkflowTask]</code> methods).</blockquote>
+
+
+<p>If you forget <code>AddWorkflow&lt;OrderWorkflow&gt;()</code> on the orchestrator, nothing runs the workflow. If a task worker forgets <code>AddTask&lt;InventoryTask&gt;()</code>, that task fails when dispatched to its queue.</p>
+
+
+<h3 id="step-3-start-the-workflow-client-app">Step 3 — Start the workflow (client app)</h3>
+
+
+<p>The client uses the <strong>same</strong> <code>OrderWorkflow</code> and <code>OrderInput</code> types you defined:</p>
+
+
+<pre><code class="language-csharp">await workflows.RunAsync&lt;OrderWorkflow, OrderInput, string&gt;(
+    new OrderInput(&quot;ORD-001&quot;, &quot;customer@example.com&quot;),
+    new WorkflowRunOptions
+    {
+        Id = &quot;order-ORD-001&quot;,
+        Queue = &quot;orders&quot;,   // must match AddWorkflowWorker queue name
+    });</code></pre>
+
+
+<p><strong>End-to-end picture:</strong></p>
+
+
+<pre><code>Client/API          Orchestrator             Task workers (independent)
+──────────          (queue &quot;orders&quot;)         (queue &quot;inventory&quot;, etc.)
+StartAsync          AddWorkflow              AddTask&lt;InventoryTask&gt;
+OrderWorkflow  →    on &quot;orders&quot;         →    on &quot;inventory&quot;
+with input          runs coordination        runs business logic
+                    dispatches tasks         (no OrderWorkflow reference)</code></pre>
+
+
+<p>Run at least one worker process per queue your workflows use. Keep workers running in production.</p>
+
+
+<hr>
+
+
+<h2 id="how-workers-queues-and-the-engine-connect">How workers, queues, and the engine connect</h2>
+
+
+<p>This section explains what happens at runtime — who connects to what, and when queues come into play.</p>
+
+
+<h3 id="short-answer">Short answer</h3>
+
+
+<ul>
+<li><strong>Queues are not created as a separate step.</strong> A queue is just a <strong>name</strong> (for example <code>&quot;orders&quot;</code>). You choose the name when you register a worker and use the <strong>same name</strong> when you start a workflow.</li>
+<li><strong>Workers connect to the Shi engine</strong> when your host application starts. They open a long-lived connection and <strong>listen</strong> on the queue name you gave in <code>AddWorkflowWorker</code>.</li>
+<li><strong>Starting a workflow does not create a queue.</strong> It <strong>targets</strong> a queue name. The engine holds tasks on that queue until a worker listening on that name picks them up.</li>
+<li><strong>If no worker is listening</strong> on that queue, the workflow is accepted but <strong>does not run</strong> — it waits until a worker appears.</li>
+</ul>
+
+<h3 id="the-three-roles">The three roles</h3>
+
+
+<div class="table-wrap"><table><tr><th>Role</th><th>What it is</th><th>How it connects</th></tr><tr><td><strong>Shi engine</strong></td><td>Central workflow service (your <code>Host</code> / <code>Environment</code> settings)</td><td>Workers and clients connect to it over the network</td></tr><tr><td><strong>Worker</strong></td><td>A running process that executes workflows and tasks</td><td>Connects on startup, polls one or more queue names</td></tr><tr><td><strong>Client</strong></td><td>Your app code that starts workflows, sends signals, etc.</td><td>Connects when needed via <code>IWorkflowClient</code></td></tr></table></div>
+
+
+<p>Workers and clients use the <strong>same connection settings</strong> (<code>AddWorkflowEngine</code>). They talk to the same Shi environment, but do different jobs: workers <strong>execute</strong> work; clients <strong>submit and control</strong> work.</p>
+
+
+<h3 id="lifecycle-what-happens-in-order">Lifecycle (what happens in order)</h3>
+
+
+<p>There are <strong>two kinds of workers</strong>: the <strong>orchestrator</strong> and <strong>task workers</strong>. The steps below cover both.</p>
+
+
+<div class="table-wrap"><table><tr><th>Worker type</th><th>Queue example</th><th>Registers</th><th>What it runs</th></tr><tr><td><strong>Orchestrator</strong></td><td><code>&quot;orders&quot;</code></td><td><code>AddWorkflow&lt;OrderWorkflow&gt;()</code></td><td>Workflow coordination code</td></tr><tr><td><strong>Task worker</strong></td><td><code>&quot;inventory&quot;</code></td><td><code>AddTask&lt;InventoryTask&gt;()</code></td><td>Task/business logic code</td></tr></table></div>
+
+
+<pre><code class="language-mermaid">sequenceDiagram
+    participant API as Client (API)
+    participant Engine as Shi engine
+    participant Orch as Orchestrator&lt;br/&gt;queue &quot;orders&quot;
+    participant TW as Task worker&lt;br/&gt;queue &quot;inventory&quot;
+
+    Note over Orch,TW: Steps 1–3: startup (before any order runs)
+    Orch-&gt;&gt;Engine: Connect + listen on &quot;orders&quot;
+    TW-&gt;&gt;Engine: Connect + listen on &quot;inventory&quot;
+
+    Note over API,TW: Step 4: client starts a workflow
+    API-&gt;&gt;Engine: StartAsync(Queue = &quot;orders&quot;)
+
+    Note over API,TW: Step 5: orchestrator runs coordination
+    Engine-&gt;&gt;Orch: Workflow task
+    Orch-&gt;&gt;Orch: Run OrderWorkflow
+
+    Note over API,TW: Step 6: orchestrator dispatches a task
+    Orch-&gt;&gt;Engine: ExecuteTaskAsync(Queue = &quot;inventory&quot;)
+    Engine-&gt;&gt;TW: Task on &quot;inventory&quot;
+    TW-&gt;&gt;TW: Run InventoryTask
+    TW-&gt;&gt;Engine: Task result
+    Engine-&gt;&gt;Orch: Result to workflow</code></pre>
+
+
+<p><strong>1. Configure the engine</strong> — <code>AddWorkflowEngine</code> stores connection settings (<code>Host</code>, <code>Environment</code>, optional TLS/API key). Every microservice (API, orchestrator, and task workers) does this.</p>
+
+
+<p><strong>2. Register workers</strong> — <strong>Each microservice registers only itself.</strong> The orchestrator does <strong>not</strong> register task workers; task workers do <strong>not</strong> register the workflow.</p>
+
+
+<ul>
+<li><strong>Orchestrator app</strong> → <code>AddWorkflowWorker(&quot;orders&quot;, w =&gt; w.AddWorkflow&lt;OrderWorkflow&gt;())</code></li>
+<li><strong>Inventory app</strong> → <code>AddWorkflowWorker(&quot;inventory&quot;, w =&gt; w.AddTask&lt;InventoryTask&gt;())</code></li>
+<li><em>(shipping and billing apps register their own queues the same way)</em></li>
+</ul>
+
+<pre><code class="language-csharp">// Orchestrator Program.cs — workflow ONLY
+services.AddWorkflowWorker(&quot;orders&quot;, w =&gt; w.AddWorkflow&lt;OrderWorkflow&gt;());
+
+// Inventory Program.cs — tasks ONLY (separate microservice)
+services.AddWorkflowWorker(&quot;inventory&quot;, w =&gt; w.AddTask&lt;InventoryTask&gt;());</code></pre>
+
+
+<p><strong>3. Start the hosts</strong> — When each microservice runs (<code>await host.RunAsync()</code>), its worker connects to the Shi engine and polls <strong>its</strong> queue in the background. The orchestrator polls <code>&quot;orders&quot;</code>; task workers poll their own queues.</p>
+
+
+<p><strong>4. Start a workflow (client)</strong> — The API calls <code>StartAsync</code> / <code>RunAsync</code> with <code>Queue = &quot;orders&quot;</code>. Work goes to the <strong>orchestrator</strong> queue — not to inventory, shipping, etc.</p>
+
+
+<p><strong>5. Orchestrator executes the plan</strong> — The orchestrator on <code>&quot;orders&quot;</code> picks up the work and runs <code>OrderWorkflow.RunAsync</code>. That method <strong>is the plan</strong>: which tasks run, in what order, with what waits/signals. The orchestrator does not choose the tasks — it <strong>follows the code</strong> you wrote in <code>OrderWorkflow</code>.</p>
+
+
+<p><strong>6. Orchestrator dispatches each task in order</strong> — As <code>OrderWorkflow</code> hits each <code>await ExecuteTaskAsync(...)</code> line, it sends that task to the right queue (<code>&quot;inventory&quot;</code>, then <code>&quot;shipping&quot;</code>, then <code>&quot;billing&quot;</code>). Each task worker runs its piece and returns; the orchestrator continues to the <strong>next line</strong> in <code>OrderWorkflow</code>.</p>
+
+
+<h3 id="queue-names-must-match">Queue names must match</h3>
+
+
+<p>The queue on <strong>start</strong> must match a queue the <strong>orchestrator</strong> is listening on.</p>
+
+
+<p><strong>Production (orchestrator microservice only):</strong></p>
+
+
+<pre><code class="language-csharp">// MyApp.Orders.Orchestrator.Worker/Program.cs — workflow ONLY
+services.AddWorkflowWorker(&quot;orders&quot;, w =&gt;
+    w.AddWorkflow&lt;OrderWorkflow&gt;());
+
+// MyApp.Orders.Api — client must target the same queue
+await workflows.RunAsync&lt;OrderWorkflow, OrderInput, string&gt;(
+    input,
+    new WorkflowRunOptions
+    {
+        Id = &quot;order-123&quot;,
+        Queue = &quot;orders&quot;,   // ← must match orchestrator queue
+    });</code></pre>
+
+
+<p>Task queues (<code>&quot;inventory&quot;</code>, <code>&quot;shipping&quot;</code>, etc.) are matched in <strong><code>OrderWorkflow</code></strong> via <code>TaskOptions.Queue</code> — not in <code>StartAsync</code>. See <a href="#how-work-reaches-the-inventory-queue-and-other-task-queues">How work reaches the inventory queue</a>.</p>
+
+
+<p>If you start with <code>Queue = &quot;shipping&quot;</code> as the <strong>workflow</strong> queue but only an orchestrator on <code>&quot;orders&quot;</code> is running, the workflow <strong>stays queued</strong> until a worker on <code>&quot;shipping&quot;</code> registers that workflow.</p>
+
+
+<blockquote><strong>Local dev only (Option A):</strong> A single combined host may register both workflow and tasks on one queue if every task omits <code>TaskOptions.Queue</code>. That is <strong>not</strong> the microservices layout — see <a href="#typical-deployment-layout">Option A</a> below.</blockquote>
+
+
+<h3 id="two-kinds-of-queue-usage">Two kinds of queue usage</h3>
+
+
+<div class="table-wrap"><table><tr><th>Kind</th><th>Where you set it</th><th>Purpose</th></tr><tr><td><strong>Workflow queue</strong></td><td><code>WorkflowStartOptions.Queue</code> / <code>WorkflowRunOptions.Queue</code></td><td>Which queue runs <strong>orchestration</strong> (<code>OrderWorkflow</code>)</td></tr><tr><td><strong>Task queue</strong></td><td><code>TaskOptions.Queue</code> (optional)</td><td>Which queue runs a <strong>specific task</strong></td></tr></table></div>
+
+
+<p><strong>Production — four separate microservices</strong> (each line is a different <code>Program.cs</code>):</p>
+
+
+<pre><code class="language-csharp">// MyApp.Orders.Orchestrator.Worker
+services.AddWorkflowWorker(&quot;orders&quot;, w =&gt; w.AddWorkflow&lt;OrderWorkflow&gt;());
+
+// MyApp.Inventory.Worker
+services.AddWorkflowWorker(&quot;inventory&quot;, w =&gt; w.AddTask&lt;InventoryTask&gt;());
+
+// MyApp.Shipping.Worker
+services.AddWorkflowWorker(&quot;shipping&quot;, w =&gt; w.AddTask&lt;ShippingTask&gt;());
+
+// MyApp.Billing.Worker
+services.AddWorkflowWorker(&quot;billing&quot;, w =&gt; w.AddTask&lt;BillingTask&gt;());</code></pre>
+
+
+<p><strong>Client</strong> starts on the orchestrator queue:</p>
+
+
+<pre><code class="language-csharp">await workflows.StartAsync&lt;OrderWorkflow, ...&gt;(..., new WorkflowStartOptions { Queue = &quot;orders&quot;, ... });</code></pre>
+
+
+<p><strong>Inside <code>OrderWorkflow</code></strong>, each task names its queue:</p>
+
+
+<pre><code class="language-csharp">await ExecuteTaskAsync&lt;InventoryTask, ...&gt;(..., new TaskOptions { Queue = &quot;inventory&quot; });
+await ExecuteTaskAsync&lt;ShippingTask, ...&gt;(..., new TaskOptions { Queue = &quot;shipping&quot; });
+await ExecuteTaskAsync&lt;BillingTask, ...&gt;(..., new TaskOptions { Queue = &quot;billing&quot; });</code></pre>
+
+
+<p>The workflow queue and task queues are <strong>independent names</strong>. You must have workers listening on <strong>every queue</strong> you use (workflow queue + each task queue).</p>
+
+
+<h3 id="do-you-create-the-queue-first-or-the-worker-or-the-workflow">Do you create the queue first, or the worker, or the workflow?</h3>
+
+
+<p>There is no “create queue” API. In practice:</p>
+
+
+<ol>
+<li><strong>Decide queue names</strong> as part of your design (for example <code>&quot;orders&quot;</code>, <code>&quot;billing&quot;</code>).</li>
+<li><strong>Deploy workers</strong> that listen on those names.</li>
+<li><strong>Start workflows</strong> that target those names.</li>
+</ol>
+
+<p>The queue exists logically as soon as either a worker polls it or work is sent to it. <strong>Workers should be running before (or soon after) you start workflows</strong> in production, otherwise work waits.</p>
+
+
+<h3 id="typical-deployment-layout">Typical deployment layout</h3>
+
+
+<p><strong>Option A — Combined host (local dev / small apps only)</strong></p>
+
+
+<p>One process connects to the engine, may run orchestrator + tasks on <strong>one queue</strong>, and can expose <code>IWorkflowClient</code>:</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowEngine(...);
+
+// All on &quot;orders&quot; — only when tasks omit TaskOptions.Queue
+services.AddWorkflowWorker(&quot;orders&quot;, w =&gt;
+{
+    w.AddWorkflow&lt;OrderWorkflow&gt;();
+    w.AddTask&lt;InventoryTask&gt;();   // same host runs tasks too
+});
+
+// IWorkflowClient available in the same app</code></pre>
+
+
+<p>For production, use <strong>Option C</strong> (orchestrator and task workers in separate microservices).</p>
+
+
+<p><strong>Option B — Separate API and worker services</strong></p>
+
+
+<div class="table-wrap"><table><tr><th>Process</th><th>Responsibility</th></tr><tr><td><strong>Orchestrator service</strong></td><td><code>AddWorkflowEngine</code> + <code>AddWorkflowWorker</code> on workflow queue only</td></tr><tr><td><strong>Task worker services</strong></td><td><code>AddWorkflowEngine</code> + <code>AddWorkflowWorker</code> per task queue (<code>AddTask</code> only)</td></tr><tr><td><strong>API / web app</strong></td><td><code>AddWorkflowEngine</code> + <code>IWorkflowClient</code>; <strong>no</strong> <code>AddWorkflowWorker</code></td></tr></table></div>
+
+
+<p>All services use the same <code>Host</code> and <code>Environment</code>.</p>
+
+
+<p><strong>Option C — One microservice per queue (recommended for larger systems)</strong></p>
+
+
+<p>Split into <strong>orchestrator</strong>, <strong>task workers</strong>, and <strong>API</strong>. Task workers listen on a queue and register <strong>only their tasks</strong> — they do <strong>not</strong> depend on the workflow.</p>
+
+
+<p>#### Project layout</p>
+
+
+<pre><code>MyApp.OrderWorkflow/              ← OrderWorkflow + OrderInput
+MyApp.Inventory.Task/            ← InventoryTask
+MyApp.Shipping.Task/             ← ShippingTask
+MyApp.Billing.Task/              ← BillingTask
+
+MyApp.Orders.Api/                 ← starts workflows
+MyApp.Orders.Orchestrator.Worker/ ← orchestrator on &quot;orders&quot;
+MyApp.Inventory.Worker/           ← task worker on &quot;inventory&quot;
+MyApp.Shipping.Worker/            ← task worker on &quot;shipping&quot;
+MyApp.Billing.Worker/             ← task worker on &quot;billing&quot;</code></pre>
+
+
+<div class="table-wrap"><table><tr><th>Project</th><th>References</th><th>Registers at runtime</th></tr><tr><td><code>Orders.Api</code></td><td><code>OrderWorkflow</code></td><td><em>(client only)</em></td></tr><tr><td><code>Orders.Orchestrator.Worker</code></td><td><code>OrderWorkflow</code></td><td><code>AddWorkflow&lt;OrderWorkflow&gt;()</code></td></tr><tr><td><code>Inventory.Worker</code></td><td><code>Inventory.Task</code> only</td><td><code>AddTask&lt;InventoryTask&gt;()</code></td></tr><tr><td><code>Shipping.Worker</code></td><td><code>Shipping.Task</code> only</td><td><code>AddTask&lt;ShippingTask&gt;()</code></td></tr><tr><td><code>Billing.Worker</code></td><td><code>Billing.Task</code> only</td><td><code>AddTask&lt;BillingTask&gt;()</code></td></tr></table></div>
+
+
+<p>#### Orchestrator (queue <code>&quot;orders&quot;</code> — runs <code>OrderWorkflow</code> only)</p>
+
+
+<pre><code class="language-csharp">builder.Services.AddWorkflowWorker(&quot;orders&quot;, w =&gt;
+    w.AddWorkflow&lt;OrderWorkflow&gt;());   // no AddTask — tasks run on other queues
+await builder.Build().RunAsync();</code></pre>
+
+
+<p>#### Task worker (independent — inventory example)</p>
+
+
+<pre><code class="language-csharp">// Does NOT reference OrderWorkflow — only InventoryTask
+builder.Services.AddWorkflowWorker(&quot;inventory&quot;, w =&gt;
+    w.AddTask&lt;InventoryTask&gt;());
+await builder.Build().RunAsync();</code></pre>
+
+
+<p>#### API (starts work with input + queue name)</p>
+
+
+<pre><code class="language-csharp">await workflows.StartAsync&lt;OrderWorkflow, OrderInput, string&gt;(
+    input,
+    new WorkflowStartOptions { Id = $&quot;order-{input.OrderId}&quot;, Queue = &quot;orders&quot; });</code></pre>
+
+
+<p>The API tells Shi: <em>start <code>order-processing</code> on queue <code>orders</code> with this input</em>. The <strong>orchestrator</strong> picks it up. When the workflow dispatches tasks to <code>&quot;inventory&quot;</code>, <code>&quot;shipping&quot;</code>, etc., those <strong>task workers</strong> handle them.</p>
+
+
+<p>#### Full picture</p>
+
+
+<pre><code>       Orders.Api  ──StartAsync + input──►  Shi engine
+                                                  │
+                    ┌─────────────────────────────┼─────────────────────────────┐
+                    ▼                             ▼                             ▼
+         Orders.Orchestrator.Worker       Inventory.Worker              Shipping.Worker
+         queue &quot;orders&quot;                   queue &quot;inventory&quot;             queue &quot;shipping&quot;
+         AddWorkflow only                 AddTask only                 AddTask only
+         (runs OrderWorkflow)              (runs InventoryTask)         (runs ShippingTask)</code></pre>
+
+
+<p><strong>Practices:</strong></p>
+
+
+<ul>
+<li><strong>Business logic in task projects</strong> — one per team.</li>
+<li><strong>Workflow stays thin</strong> — task order, waits, signals.</li>
+<li><strong>Task workers never call <code>AddWorkflow</code></strong>.</li>
+<li><strong>Orchestrator on <code>&quot;orders&quot;</code> only needs <code>AddWorkflow</code></strong> when tasks use other queues.</li>
+</ul>
+
+<p>Each worker host uses <code>AddWorkflowWorker</code>, which registers a background service that connects and polls — you do not implement polling yourself.</p>
+
+
+<h3 id="checklist-before-starting-workflows">Checklist before starting workflows</h3>
+
+
+<ol>
+<li>Shi engine is reachable (<code>Host</code>, <code>Environment</code>, TLS/API key if needed).</li>
+<li><strong>Orchestrator</strong> is running on the workflow queue and registered <code>AddWorkflow&lt;YourWorkflow&gt;()</code>.</li>
+<li><strong>Task workers</strong> are running on every queue used in <code>TaskOptions.Queue</code> and registered <code>AddTask&lt;...&gt;()</code>.</li>
+<li>Client <code>WorkflowStartOptions.Queue</code> or <code>WorkflowRunOptions.Queue</code> matches the <strong>orchestrator</strong> queue.</li>
+<li><code>OrderWorkflow</code> (or your workflow) lists tasks and order in <code>RunAsync</code>; task queues are set per <code>ExecuteTaskAsync</code>.</li>
+</ol>
+
+<hr>
+
+
+<h3 id="inject-the-client-in-your-app">Inject the client in your app</h3>
+
+
+<pre><code class="language-csharp">public class OrderService(IWorkflowClient workflows)
+{
+    // ...
+}</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-1-start-a-workflow-and-wait-for-the-result">Use case 1 — Start a workflow and wait for the result</h2>
+
+
+<p>Use when the caller can wait (HTTP request, background job, etc.).</p>
+
+
+<pre><code class="language-csharp">var result = await workflows.RunAsync&lt;OrderWorkflow, OrderInput, string&gt;(
+    new OrderInput(&quot;ORD-001&quot;, &quot;customer@example.com&quot;),
+    new WorkflowRunOptions
+    {
+        Id = &quot;order-ORD-001&quot;,   // unique business id
+        Queue = &quot;orders&quot;,
+    });</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-2-start-a-workflow-without-waiting-fire-and-forget">Use case 2 — Start a workflow without waiting (fire-and-forget)</h2>
+
+
+<p>Use when you only need to kick off the process and track it later.</p>
+
+
+<pre><code class="language-csharp">var handle = await workflows.StartAsync&lt;OrderWorkflow, OrderInput, string&gt;(
+    input,
+    new WorkflowStartOptions
+    {
+        Id = &quot;order-ORD-001&quot;,
+        Queue = &quot;orders&quot;,
+    });
+
+// Later
+var result = await handle.GetResultAsync();</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-3-pause-and-resume-automatically-timers">Use case 3 — Pause and resume automatically (timers)</h2>
+
+
+<p>Workflows can <strong>wait</strong> for a duration and then continue on their own—no manual intervention. The wait survives process restarts and server failures.</p>
+
+
+<pre><code class="language-csharp">[WorkflowDefinition(&quot;subscription-renewal&quot;)]
+public sealed class SubscriptionWorkflow : WorkflowBase
+{
+    [WorkflowEntryPoint]
+    public async Task&lt;string&gt; RunAsync(SubscriptionInput input)
+    {
+        // Waits 30 days, then continues automatically
+        await DelayAsync(TimeSpan.FromDays(30));
+
+        return await ExecuteTaskAsync&lt;BillingTask, string&gt;(
+            task =&gt; task.RenewAsync(input.SubscriptionId));
+    }
+}</code></pre>
+
+
+<p>You can also wait until a condition becomes true (with an optional timeout):</p>
+
+
+<pre><code class="language-csharp">await WaitUntilAsync(() =&gt; _approved, TimeSpan.FromHours(8));</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-4-human-approval-signals">Use case 4 — Human approval (signals)</h2>
+
+
+<p>Pause a workflow until an external event arrives—a user approval, webhook, or another system.</p>
+
+
+<p><strong>Workflow:</strong></p>
+
+
+<pre><code class="language-csharp">[WorkflowDefinition(&quot;approval&quot;)]
+public sealed class ApprovalWorkflow : WorkflowBase
+{
+    private bool _approved;
+
+    [WorkflowEntryPoint]
+    public async Task&lt;string&gt; RunAsync(ApprovalInput input)
+    {
+        await WaitUntilAsync(() =&gt; _approved, TimeSpan.FromHours(24));
+        return $&quot;Approved: {input.RequestId}&quot;;
+    }
+
+    [WorkflowSignalHandler(&quot;approve&quot;)]
+    public Task ApproveAsync()
+    {
+        _approved = true;
+        return Task.CompletedTask;
+    }
+
+    [WorkflowQueryHandler(&quot;status&quot;)]
+    public string GetStatus() =&gt; _approved ? &quot;approved&quot; : &quot;pending&quot;;
+}</code></pre>
+
+
+<p><strong>Client — send approval:</strong></p>
+
+
+<pre><code class="language-csharp">var handle = workflows.GetHandle&lt;string&gt;(&quot;approval-req-100&quot;);
+await handle.SignalAsync&lt;ApprovalWorkflow&gt;(&quot;approve&quot;);</code></pre>
+
+
+<p><strong>Client — read status without changing state:</strong></p>
+
+
+<pre><code class="language-csharp">var status = await handle.QueryAsync&lt;ApprovalWorkflow, string&gt;(&quot;status&quot;);</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-5-multiple-tasks-in-one-workflow">Use case 5 — Multiple tasks in one workflow</h2>
+
+
+<p>Chain tasks in order inside <code>OrderWorkflow</code>. Each <code>await ExecuteTaskAsync</code> runs after the previous one finishes.</p>
+
+
+<pre><code class="language-csharp">[WorkflowEntryPoint]
+public async Task&lt;string&gt; RunAsync(OrderInput input)
+{
+    await ExecuteTaskAsync&lt;ValidationTask, bool&gt;(
+        t =&gt; t.ValidateAsync(input));
+
+    return await ExecuteTaskAsync&lt;FulfillmentTask, string&gt;(
+        t =&gt; t.FulfillAsync(input.OrderId),
+        new TaskOptions { Timeout = TimeSpan.FromMinutes(5) });
+}</code></pre>
+
+
+<p>This example omits <code>TaskOptions.Queue</code> — both tasks run on the <strong>workflow queue</strong> (<code>&quot;orders&quot;</code>). The orchestrator must then register those tasks too (<code>AddTask</code>), or use <strong>Use case 6</strong> to route each task to its own microservice.</p>
+
+
+<pre><code class="language-csharp">public sealed class FulfillmentTask
+{
+    [WorkflowTask(&quot;fulfill-order&quot;)]
+    public Task&lt;string&gt; FulfillAsync(string orderId) =&gt;
+        Task.FromResult($&quot;Shipped-{orderId}&quot;);
+}</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-6-different-task-workers-per-queue">Use case 6 — Different task workers per queue</h2>
+
+
+<p>Route tasks to dedicated microservices using <strong>per-task queues</strong>. The <strong>orchestrator registers the workflow only</strong>; each <strong>task worker registers its tasks only</strong> — in <strong>separate apps</strong>.</p>
+
+
+<p><strong>Orchestrator</strong> (<code>MyApp.Orders.Orchestrator.Worker/Program.cs</code>):</p>
+
+
+<pre><code class="language-csharp">services.AddWorkflowWorker(&quot;orders&quot;, w =&gt;
+    w.AddWorkflow&lt;OrderWorkflow&gt;());</code></pre>
+
+
+<p><strong>Task workers</strong> (each its own <code>Program.cs</code>):</p>
+
+
+<pre><code class="language-csharp">// MyApp.Inventory.Worker
+services.AddWorkflowWorker(&quot;inventory&quot;, w =&gt; w.AddTask&lt;InventoryTask&gt;());
+
+// MyApp.Shipping.Worker
+services.AddWorkflowWorker(&quot;shipping&quot;, w =&gt; w.AddTask&lt;ShippingTask&gt;());
+
+// MyApp.Billing.Worker
+services.AddWorkflowWorker(&quot;billing&quot;, w =&gt; w.AddTask&lt;BillingTask&gt;());</code></pre>
+
+
+<p><strong>Workflow</strong> (thin — dispatches tasks by queue):</p>
+
+
+<pre><code class="language-csharp">var prepared = await ExecuteTaskAsync&lt;InventoryTask, string&gt;(
+    t =&gt; t.PrepareAsync(orderId),
+    new TaskOptions { Queue = &quot;inventory&quot; });
+
+var shipped = await ExecuteTaskAsync&lt;ShippingTask, string&gt;(
+    t =&gt; t.ShipAsync(orderId),
+    new TaskOptions { Queue = &quot;shipping&quot; });
+
+var billed = await ExecuteTaskAsync&lt;BillingTask, string&gt;(
+    t =&gt; t.ChargeAsync(orderId),
+    new TaskOptions { Queue = &quot;billing&quot; });</code></pre>
+
+
+<p>The <strong>orchestrator</strong> on <code>&quot;orders&quot;</code> runs coordination. <strong>Task workers</strong> on <code>&quot;inventory&quot;</code>, <code>&quot;shipping&quot;</code>, and <code>&quot;billing&quot;</code> run business logic independently.</p>
+
+
+<hr>
+
+
+<h2 id="use-case-7-task-retries-when-a-worker-fails">Use case 7 — Task retries when a worker fails</h2>
+
+
+<p>When a task throws (transient API error, timeout, worker crash), Shi can <strong>retry automatically</strong>. Configure per task via <code>TaskOptions.RetryPolicy</code>:</p>
+
+
+<div class="table-wrap"><table><tr><th><code>RetryPolicy</code> property</th><th>Purpose</th></tr><tr><td><code>MaximumAttempts</code></td><td>Total tries including the first attempt (e.g. <code>3</code> = up to 3 runs)</td></tr><tr><td><code>InitialInterval</code></td><td>Wait before the first retry (e.g. <code>TimeSpan.FromSeconds(10)</code>)</td></tr><tr><td><code>BackoffCoefficient</code></td><td>Multiplier between retries (<code>2.0</code> doubles the wait each time)</td></tr><tr><td><code>MaximumInterval</code></td><td>Cap on retry delay</td></tr></table></div>
+
+
+<p><strong>Workflow</strong> — retry a flaky task up to 3 times, waiting 10 seconds between attempts:</p>
+
+
+<pre><code class="language-csharp">return await ExecuteTaskAsync&lt;PaymentTask, string&gt;(
+    task =&gt; task.ChargeAsync(orderId),
+    new TaskOptions
+    {
+        Timeout = TimeSpan.FromMinutes(5),
+        RetryPolicy = new RetryPolicy
+        {
+            MaximumAttempts = 3,
+            InitialInterval = TimeSpan.FromSeconds(10),
+            BackoffCoefficient = 1.0,   // fixed 10s between retries
+        },
+    });</code></pre>
+
+
+<p>If the task succeeds on attempt 2 or 3, the workflow continues normally. If all attempts fail, the workflow fails — handle that in your API or monitoring layer.</p>
+
+
+<blockquote>Retries re-run the <strong>same task invocation</strong>. Make task handlers <strong>idempotent</strong> when they touch external systems (use idempotency keys, upserts, etc.).</blockquote>
+
+
+<hr>
+
+
+<h2 id="use-case-8-conditional-loop-re-run-earlier-tasks">Use case 8 — Conditional loop (re-run earlier tasks)</h2>
+
+
+<p>Use normal C# control flow in the workflow. After task 2 returns, check its output — either run task 3 or <strong>loop back</strong> to task 1.</p>
+
+
+<pre><code class="language-csharp">[WorkflowEntryPoint]
+public async Task&lt;string&gt; RunAsync(OrderInput input)
+{
+    var iterations = 0;
+    const int maxIterations = 5;
+
+    while (true)
+    {
+        iterations++;
+        if (iterations &gt; maxIterations)
+        {
+            throw new InvalidOperationException(&quot;Score threshold not met.&quot;);
+        }
+
+        await ExecuteTaskAsync&lt;ValidateTask, bool&gt;(
+            task =&gt; task.ValidateAsync(input.OrderId));
+
+        var score = await ExecuteTaskAsync&lt;ScoreTask, int&gt;(
+            task =&gt; task.ScoreAsync(input.OrderId));
+
+        if (score &gt;= input.RequiredScore)
+        {
+            return await ExecuteTaskAsync&lt;FinalizeTask, string&gt;(
+                task =&gt; task.FinalizeAsync(input.OrderId, score));
+        }
+
+        // Condition not met — loop runs task 1 again on the next iteration
+    }
+}</code></pre>
+
+
+<p><strong>Example:</strong> validation runs → score is 40 (too low) → loop repeats → score is 90 → finalize runs and workflow completes. Always add a <strong>max-iterations guard</strong> so a bad state cannot loop forever.</p>
+
+
+<hr>
+
+
+<h2 id="use-case-9-conditional-branch-task-2-or-task-3-then-final-task">Use case 9 — Conditional branch (task 2 <strong>or</strong> task 3, then final task)</h2>
+
+
+<p>After an initial task, branch on its output — run <strong>one</strong> path, then always run a shared final task.</p>
+
+
+<pre><code class="language-csharp">[WorkflowEntryPoint]
+public async Task&lt;string&gt; RunAsync(string orderType)
+{
+    var route = await ExecuteTaskAsync&lt;ClassifyTask, string&gt;(
+        task =&gt; task.ClassifyAsync(orderType));
+
+    string branchResult;
+    if (string.Equals(route, &quot;express&quot;, StringComparison.OrdinalIgnoreCase))
+    {
+        branchResult = await ExecuteTaskAsync&lt;ExpressTask, string&gt;(
+            task =&gt; task.FulfillAsync(orderType));
+    }
+    else
+    {
+        branchResult = await ExecuteTaskAsync&lt;StandardTask, string&gt;(
+            task =&gt; task.FulfillAsync(orderType));
+    }
+
+    return await ExecuteTaskAsync&lt;CompleteTask, string&gt;(
+        task =&gt; task.CompleteAsync(branchResult));
+}</code></pre>
+
+
+<p>Only <strong>one</strong> branch runs (<code>ExpressTask</code> or <code>StandardTask</code>), then <code>CompleteTask</code> always runs. Use <code>switch</code> expressions, multiple <code>if</code>/<code>else if</code> blocks, or helper methods — the workflow stays plain C#.</p>
+
+
+<hr>
+
+
+<h2 id="use-case-10-parent-and-child-workflows">Use case 10 — Parent and child workflows</h2>
+
+
+<p>Split complex processes into smaller workflows. A <strong>parent</strong> starts a <strong>child</strong>, optionally signals it, and waits for completion.</p>
+
+
+<pre><code class="language-csharp">[WorkflowEntryPoint]
+public async Task&lt;string&gt; RunAsync(OrchestratorInput input)
+{
+    var childId = $&quot;order-{input.OrderId}&quot;;
+
+    var child = await StartChildWorkflowAsync&lt;OrderWorkflow, OrderInput, string&gt;(
+        new OrderInput(input.OrderId),
+        new ChildWorkflowStartOptions
+        {
+            Id = childId,
+            WaitForResult = false,
+        });
+
+    await SignalExternalWorkflowAsync(childId, &quot;approve&quot;, input.Approver);
+
+    var childResult = await child.GetResultAsync();
+    return $&quot;Done: {childResult}&quot;;
+}</code></pre>
+
+
+<p>Use child workflows when teams own separate workflow definitions or you need independent lifecycle/timeouts per sub-process.</p>
+
+
+<hr>
+
+
+<h2 id="use-case-11-cancel-a-running-workflow">Use case 11 — Cancel a running workflow</h2>
+
+
+<p><strong>Cancel</strong> requests graceful shutdown. Use when a user abandons an operation or a compensating action is needed.</p>
+
+
+<pre><code class="language-csharp">var handle = workflows.GetHandle&lt;string&gt;(&quot;order-ORD-001&quot;);
+await handle.CancelAsync();
+
+var info = await handle.DescribeAsync();
+// info.Status == WorkflowExecutionStatus.Cancelled</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-12-terminate-a-workflow-immediately">Use case 12 — Terminate a workflow immediately</h2>
+
+
+<p><strong>Terminate</strong> stops a workflow immediately. Use for admin cleanup or irreversible failure scenarios.</p>
+
+
+<pre><code class="language-csharp">await handle.TerminateAsync(&quot;Duplicate submission detected&quot;);</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-13-scheduled-recurring-workflows">Use case 13 — Scheduled / recurring workflows</h2>
+
+
+<p>Create schedules that start workflows on an interval or cron-like pattern. Inject <code>IWorkflowScheduleClient</code> the same way as <code>IWorkflowClient</code>.</p>
+
+
+<pre><code class="language-csharp">await schedules.CreateAsync(new ScheduleOptions
+{
+    Id = &quot;daily-report&quot;,
+    Queue = &quot;reports&quot;,
+    WorkflowType = &quot;daily-report&quot;,   // matches [WorkflowDefinition(&quot;daily-report&quot;)]
+    WorkflowInput = new ReportInput(DateOnly.FromDateTime(DateTime.UtcNow)),
+    Spec = new ScheduleSpec
+    {
+        Intervals = [TimeSpan.FromDays(1)],
+        // Or use CronExpression = &quot;0 9 * * *&quot;, TimeZone = &quot;UTC&quot;, etc.
+    },
+});</code></pre>
+
+
+<p>Pause, resume, or trigger manually (use the same <code>Id</code> you passed to <code>CreateAsync</code>):</p>
+
+
+<pre><code class="language-csharp">await schedules.PauseAsync(&quot;daily-report&quot;);
+await schedules.UnpauseAsync(&quot;daily-report&quot;);
+await schedules.TriggerAsync(&quot;daily-report&quot;);</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-14-long-running-subscriptions-and-renewals">Use case 14 — Long-running subscriptions and renewals</h2>
+
+
+<p>Combine <strong>timers</strong>, <strong>tasks</strong>, and <strong>search attributes</strong> for billing cycles, trials, and renewals.</p>
+
+
+<pre><code class="language-csharp">await DelayAsync(TimeSpan.FromDays(365));
+
+UpsertSearchAttributes(new Dictionary&lt;string, object&gt;
+{
+    [&quot;CustomerId&quot;] = input.CustomerId,
+    [&quot;Phase&quot;] = &quot;renewing&quot;,
+});
+
+return await ExecuteTaskAsync&lt;BillingTask, string&gt;(
+    task =&gt; task.RenewAsync(input.SubscriptionId));</code></pre>
+
+
+<hr>
+
+
+<h2 id="use-case-15-continue-as-new-very-long-histories">Use case 15 — Continue as new (very long histories)</h2>
+
+
+<p>For workflows that run indefinitely (e.g. counters, perpetual subscriptions), use <strong>continue as new</strong> to start a fresh run while preserving business identity.</p>
+
+
+<pre><code class="language-csharp">await ContinueAsNewAsync(new CounterInput(Count + 1));</code></pre>
+
+
+<hr>
+
+
+<h2 id="client-api-reference">Client API reference</h2>
+
+
+<h3 id="iworkflowclient"><code>IWorkflowClient</code></h3>
+
+
+<div class="table-wrap"><table><tr><th>Method</th><th>Purpose</th></tr><tr><td><code>StartAsync</code></td><td>Start workflow; returns handle</td></tr><tr><td><code>RunAsync</code></td><td>Start and wait for result</td></tr><tr><td><code>GetHandle</code></td><td>Get handle for existing workflow id</td></tr><tr><td><code>ListAsync</code></td><td>Search/list workflow executions</td></tr></table></div>
+
+
+<h3 id="iworkflowhandle"><code>IWorkflowHandle</code></h3>
+
+
+<div class="table-wrap"><table><tr><th>Method</th><th>Purpose</th></tr><tr><td><code>GetResultAsync</code></td><td>Wait for completion result</td></tr><tr><td><code>SignalAsync</code></td><td>Send event to running workflow</td></tr><tr><td><code>QueryAsync</code></td><td>Read workflow state (read-only)</td></tr><tr><td><code>UpdateAsync</code></td><td>Request validated state change</td></tr><tr><td><code>DescribeAsync</code></td><td>Status, timestamps, metadata</td></tr><tr><td><code>CancelAsync</code></td><td>Request cancellation</td></tr><tr><td><code>TerminateAsync</code></td><td>Force stop</td></tr><tr><td><code>GetHistoryAsync</code></td><td>Execution history (support/debug)</td></tr></table></div>
+
+
+<h3 id="authoring-helpers-on-workflowbase">Authoring helpers on <code>WorkflowBase</code></h3>
+
+
+<div class="table-wrap"><table><tr><th>Method</th><th>Purpose</th></tr><tr><td><code>ExecuteTaskAsync</code></td><td>Run a task with optional timeout, queue, retries</td></tr><tr><td><code>DelayAsync</code></td><td>Wait for a duration</td></tr><tr><td><code>WaitUntilAsync</code></td><td>Wait until condition or timeout</td></tr><tr><td><code>StartChildWorkflowAsync</code></td><td>Start child without blocking</td></tr><tr><td><code>ExecuteChildWorkflowAsync</code></td><td>Run child and wait</td></tr><tr><td><code>SignalExternalWorkflowAsync</code></td><td>Signal another workflow</td></tr><tr><td><code>UpsertSearchAttributes</code></td><td>Index/search metadata</td></tr><tr><td><code>ContinueAsNewAsync</code></td><td>Start next run with same workflow id</td></tr></table></div>
+
+
+<hr>
+
+
+<h2 id="operational-checklist">Operational checklist</h2>
+
+
+<ol>
+<li><strong>Workers must be running</strong> on every queue your workflows and tasks use — starting a workflow does not start a worker.</li>
+<li><strong>Orchestrator</strong> registers <code>AddWorkflow</code> only; <strong>task workers</strong> register <code>AddTask</code> only — separate microservices in production.</li>
+<li><strong>Queue names must match</strong> — <code>WorkflowStartOptions.Queue</code> / <code>WorkflowRunOptions.Queue</code> → orchestrator queue; <code>TaskOptions.Queue</code> → task worker queue.</li>
+<li><strong>Workflow ids</strong> should be stable business keys when you need idempotency (<code>order-{orderId}</code>).</li>
+<li><strong>Timeouts</strong> on tasks prevent stuck work: <code>new TaskOptions { Timeout = TimeSpan.FromMinutes(5) }</code>.</li>
+<li><strong>Retries</strong> on tasks handle transient failures: <code>new TaskOptions { RetryPolicy = new RetryPolicy { MaximumAttempts = 3, InitialInterval = TimeSpan.FromSeconds(10) } }</code>.</li>
+<li><strong>Signals</strong> are for events; <strong>queries</strong> are for read-only inspection.</li>
+<li><strong>Cancel</strong> vs <strong>terminate</strong>: prefer cancel for user-driven stops; terminate for admin force-stop.</li>
+</ol>
+
+<hr>
+
+
+<h2 id="running-the-sample">Running the sample</h2>
+
+
+<p>The repository includes <code>samples/Shi.Workflow.Sample</code> demonstrating orders, long-running timers, parent-child orchestration, and schedules.</p>
+
+
+<pre><code class="language-bash"># Terminal 1 — start worker
+dotnet run --project samples/Shi.Workflow.Sample
+
+# Terminal 2 — run a demo
+dotnet run --project samples/Shi.Workflow.Sample -- start
+dotnet run --project samples/Shi.Workflow.Sample -- start-long
+dotnet run --project samples/Shi.Workflow.Sample -- start-parent</code></pre>
+
+
+<p>Configure connection settings (host, environment, API key) in your host project&#x27;s configuration or environment variables.</p>
+
+
+<hr>
+
+
+<h2 id="getting-help">Getting help</h2>
+
+
+<ul>
+<li>Define workflows and tasks in class libraries that reference only <code>Shi.Workflow.Abstractions</code>.</li>
+<li>Wire engine connection and workers in the host/bootstrap project (references <code>Shi.Workflow</code>).</li>
+<li>Use the client interfaces (<code>IWorkflowClient</code>, <code>IWorkflowHandle</code>) from application services—never from workflow code.</li>
+</ul>
+
+<p>For platform-specific connection values (host URL, environment name, API keys), contact your Shi platform team.</p>
+
+    </article>
+
+    <footer class="endnote">
+      <p>Shi (Seamless Harmonic Integration) — durable workflow engine by <strong>Pointlabs</strong>.</p>
+      <p>View source &amp; contribute on <a href="https://github.com/pramaniks/shi">GitHub</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>
