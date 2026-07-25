@@ -50,6 +50,9 @@
     th { background: var(--surface); font-weight: 600; color: var(--accent-dark); }
     .endnote { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); }
     .endnote a { color: var(--accent); text-decoration: none; }
+    figure.workflow-example { margin: 28px 0 36px; }
+    figure.workflow-example img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    figure.workflow-example figcaption { font-family: -apple-system, system-ui, sans-serif; font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
     @media (max-width: 600px) { figure.stats { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -77,6 +80,7 @@
       <strong>On this page</strong>
       <ol>
         <li><a href="#what-shi-gives-you">What Shi gives you</a></li>
+        <li><a href="#example-offer-workflow-event-history">Example — Offer workflow</a></li>
         <li><a href="#workflow-vs-task--where-logic-lives">Workflow vs task</a></li>
         <li><a href="#setup-host-application">Setup</a></li>
         <li><a href="#how-workers-queues-and-the-engine-connect">Workers, queues &amp; engine</a></li>
@@ -104,6 +108,40 @@
 
 
 <div class="table-wrap"><table><tr><th>Concept</th><th>What it means for you</th></tr><tr><td><strong>Workflow</strong></td><td>Durable process that can run for seconds or years, survive restarts, and coordinate tasks</td></tr><tr><td><strong>Task</strong></td><td>A single unit of work (API call, database update, file processing, etc.) executed by a worker</td></tr><tr><td><strong>Worker</strong></td><td>A running service that picks up work from a <strong>queue</strong> and executes workflows/tasks</td></tr><tr><td><strong>Queue</strong></td><td>A logical name that routes work (for example <code>&quot;orders&quot;</code>) — workers listen on it; clients target it when starting workflows. Not created separately. See <a href="#how-workers-queues-and-the-engine-connect">How workers, queues, and the engine connect</a>.</td></tr><tr><td><strong>Client</strong></td><td>API your app uses to start workflows, send signals, read status, cancel, etc.</td></tr></table></div>
+
+
+<hr>
+
+
+<h2 id="example-offer-workflow-event-history">Example — Offer workflow event history</h2>
+
+
+<p>Shi&#39;s <strong>Event History</strong> view shows how a production workflow progresses over time — orchestration steps, task workers, retries, and the durable event log.</p>
+
+
+<p>The screenshot below is from an <strong>Offer workflow</strong> run on queue <code>OfferWorkflowQueue</code>. The timeline shows sequential steps (2 → 3 → 4 → 5), each lasting about two minutes, coordinated by <code>OfferApprovalProcessor</code> and <code>OfferProcessor</code> task workers.</p>
+
+
+<figure class="workflow-example">
+  <img src="assets/offer-workflow-event-history.png" alt="Shi Event History UI showing Offer workflow timeline with OfferApprovalProcessor and OfferProcessor steps" width="1200" height="675" />
+  <figcaption>Shi Event History — Offer workflow on <code>OfferWorkflowQueue</code>. Top: Gantt-style timeline with sequential steps and task workers. Bottom: durable event log (scheduled, started, timed out, failed, terminated).</figcaption>
+</figure>
+
+
+<div class="table-wrap"><table><tr><th>What you see</th><th>Meaning</th></tr><tr><td><strong>Timeline bars</strong></td><td>Sequential workflow steps with duration (e.g. step 2 · 2m)</td></tr><tr><td><strong>Green markers</strong></td><td>Task worker invocations — <code>OfferApprovalProcessor</code>, <code>OfferProcessor</code></td></tr><tr><td><strong>Event log</strong></td><td>Full durable history — scheduled, started, timed out, failed, terminated</td></tr><tr><td><strong>Queue</strong></td><td><code>OfferWorkflowQueue</code> — where the orchestrator picks up work</td></tr></table></div>
+
+
+<pre><code class="language-mermaid">flowchart TD
+    A([Workflow started&lt;br/&gt;OfferWorkflowQueue]) --&gt; B[OfferApprovalProcessor]
+    B --&gt; C[Step 2 · ~2m]
+    C --&gt; D[Step 3 · ~2m]
+    D --&gt; E[Step 4 · ~2m]
+    E --&gt; F[Step 5 · ~2m]
+    F --&gt; G[OfferProcessor]
+    G --&gt; H([Complete / terminate])</code></pre>
+
+
+<p>Every step and event is persisted — if a worker restarts or a process crashes, Shi replays from the event history and continues from the last completed step.</p>
 
 
 <hr>

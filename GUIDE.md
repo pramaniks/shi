@@ -18,6 +18,36 @@ This guide is written for application teams consuming Shi. It does not describe 
 
 ---
 
+## Example — Offer workflow event history
+
+Shi's **Event History** view shows how a production workflow progresses over time — orchestration steps, task workers, retries, and the durable event log.
+
+The screenshot below is from an **Offer workflow** run on queue `OfferWorkflowQueue`. The timeline shows sequential steps (2 → 3 → 4 → 5), each lasting about two minutes, coordinated by `OfferApprovalProcessor` and `OfferProcessor` task workers.
+
+![Offer workflow event history — Shi Event History UI](./assets/offer-workflow-event-history.png)
+
+| What you see | Meaning |
+|--------------|---------|
+| **Timeline bars** | Sequential workflow steps with duration (e.g. step 2 · 2m) |
+| **Green markers** | Task worker invocations — `OfferApprovalProcessor`, `OfferProcessor` |
+| **Event log** | Full durable history — scheduled, started, timed out, failed, terminated |
+| **Queue** | `OfferWorkflowQueue` — where the orchestrator picks up work |
+
+```mermaid
+flowchart TD
+    A([Workflow started<br/>OfferWorkflowQueue]) --> B[OfferApprovalProcessor]
+    B --> C[Step 2 · ~2m]
+    C --> D[Step 3 · ~2m]
+    D --> E[Step 4 · ~2m]
+    E --> F[Step 5 · ~2m]
+    F --> G[OfferProcessor]
+    G --> H([Complete / terminate])
+```
+
+Every step and event is persisted — if a worker restarts or a process crashes, Shi replays from the event history and continues from the last completed step.
+
+---
+
 ## Workflow vs task — where logic lives
 
 This is the most important mental model.
